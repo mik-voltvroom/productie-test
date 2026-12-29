@@ -1,0 +1,10 @@
+name: CI trigger lab
+on: {push: {branches: [test/ci-trigger-lab-head]}, pull_request: {branches: [test/ci-trigger-lab-base]}}
+permissions: {}
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Observe event context
+        run: echo "$GITHUB_EVENT_NAME $GITHUB_REF $GITHUB_SHA"
